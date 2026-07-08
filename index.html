@@ -580,7 +580,7 @@
           <option value="slot">Espacios / slots electivos</option>
         </select>
         <button id="onlyReqBtn" data-active="0">Solo con prerequisito</button>
-        <button id="clearBtn">Limpiar resaltados</button>
+        <button id="clearBtn" type="button">Limpiar resultados</button>
       </div>
 
       <div class="map-wrap">
@@ -875,6 +875,8 @@
         return;
       }
 
+      resetSelectionState({ keepInput: true, keepResult: true });
+
       const data = STUDENT_DATA[id];
 
       if (!data) {
@@ -990,6 +992,66 @@
       });
     }
 
+
+    function resetSelectionState(options = {}) {
+      const keepInput = options.keepInput || false;
+      const keepResult = options.keepResult || false;
+
+      selectedId = null;
+      selectedStudentData = null;
+      onlyReq = false;
+
+      searchBox.value = "";
+      blockFilter.value = "";
+      typeFilter.value = "";
+
+      if (onlyReqBtn) {
+        onlyReqBtn.dataset.active = "0";
+        onlyReqBtn.style.background = "";
+        onlyReqBtn.style.borderColor = "";
+      }
+
+      if (!keepInput && studentIdInput) {
+        studentIdInput.value = "";
+      }
+
+      clearConnections();
+
+      document.querySelectorAll(".course").forEach(card => {
+        card.classList.remove(
+          "active",
+          "prereq-target",
+          "dependent-target",
+          "dimmed",
+          "student-aprobada",
+          "student-pendiente",
+          "student-reprobada",
+          "student-cursando"
+        );
+        card.removeAttribute("title");
+      });
+
+      document.getElementById("detailCode").textContent = "Selecciona una materia";
+      document.getElementById("detailTitle").textContent = "Mapa interactivo del plan";
+      document.getElementById("detailDesc").textContent = "Haz clic en cualquier materia o espacio curricular para ver su semestre, bloque, créditos, prerequisito y materias relacionadas.";
+      document.getElementById("detailTags").innerHTML = "";
+      document.getElementById("detailPrereq").textContent = "Sin selección.";
+      document.getElementById("detailRule").textContent = "Sin selección.";
+      document.getElementById("detailDependents").innerHTML = `<small style="color:var(--muted)">Selecciona una materia para ver materias dependientes.</small>`;
+      document.getElementById("detailPath").textContent = "Visualiza prerequisitos antes de armar carga. Si una materia resalta en amarillo, debe acreditarse primero. Si aparecen materias en verde, son las que podrás cursar después.";
+
+      if (!keepResult) {
+        const result = document.getElementById("studentResult");
+        if (result) {
+          result.classList.add("empty");
+          result.textContent = DATA_READY
+            ? "Base cargada. Ingresa un ID para consultar avance y materias."
+            : "Consulta un ID para ver avance, créditos y materias por estatus.";
+        }
+      }
+    }
+
+
     function getElementCenterRelativeToWrapper(el, wrapper) {
       const er = el.getBoundingClientRect();
       const wr = wrapper.getBoundingClientRect();
@@ -1085,17 +1147,12 @@
       if (selectedId) updateDetails(selectedId);
     });
 
+
     clearBtn.addEventListener("click", () => {
-      searchBox.value = "";
-      blockFilter.value = "";
-      typeFilter.value = "";
-      onlyReq = false;
-      onlyReqBtn.dataset.active = "0";
-      onlyReqBtn.style.background = "";
-      onlyReqBtn.style.borderColor = "";
+      resetSelectionState();
       renderMap();
-      if (selectedId) updateDetails(selectedId);
     });
+
 
     searchBox.addEventListener("input", renderMap);
     blockFilter.addEventListener("change", renderMap);
@@ -1119,7 +1176,10 @@
 
     if (studentIdInput) {
       studentIdInput.addEventListener("keydown", event => {
-        if (event.key === "Enter") lookupStudent();
+        if (event.key === "Enter") {
+          event.preventDefault();
+          lookupStudent();
+        }
       });
     }
 
