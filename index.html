@@ -813,28 +813,38 @@
     }
 
 
-    async function loadStudentDatabase() {
-      try {
-        const response = await fetch("data/alumnos.json", { cache: "no-store" });
-        if (!response.ok) throw new Error("No se pudo cargar data/alumnos.json");
-        const payload = await response.json();
-        STUDENT_DATA = payload.students || {};
-        COURSE_KEY_BY_ID = payload.courseKeyById || {};
-        DATA_READY = true;
 
-        const result = document.getElementById("studentResult");
-        if (result && result.classList.contains("empty")) {
-          result.textContent = "Base cargada. Ingresa un ID para consultar avance y materias.";
+    async function loadStudentDatabase() {
+      const possiblePaths = ["data/alumnos.json", "alumnos.json"];
+      let lastError = null;
+
+      for (const path of possiblePaths) {
+        try {
+          const response = await fetch(path, { cache: "no-store" });
+          if (!response.ok) throw new Error(`No se pudo cargar ${path}`);
+          const payload = await response.json();
+
+          STUDENT_DATA = payload.students || {};
+          COURSE_KEY_BY_ID = payload.courseKeyById || {};
+          DATA_READY = true;
+
+          const result = document.getElementById("studentResult");
+          if (result && result.classList.contains("empty")) {
+            result.textContent = `Base cargada desde ${path}. Ingresa un ID para consultar avance y materias.`;
+          }
+          return;
+        } catch (error) {
+          lastError = error;
         }
-      } catch (error) {
-        DATA_READY = false;
-        const result = document.getElementById("studentResult");
-        if (result) {
-          result.classList.remove("empty");
-          result.innerHTML = `<div class="lookup-error">No se pudo cargar la base de alumnos. Verifica que exista el archivo data/alumnos.json en GitHub Pages.</div>`;
-        }
-        console.error(error);
       }
+
+      DATA_READY = false;
+      const result = document.getElementById("studentResult");
+      if (result) {
+        result.classList.remove("empty");
+        result.innerHTML = `<div class="lookup-error">No se pudo cargar la base de alumnos. Verifica que exista data/alumnos.json o alumnos.json en la raíz publicada de GitHub Pages.</div>`;
+      }
+      console.error(lastError);
     }
 
     function lookupStudent() {

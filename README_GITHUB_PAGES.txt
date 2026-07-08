@@ -1,15 +1,25 @@
-INSTRUCCIONES GITHUB PAGES
+INSTRUCCIONES PARA GITHUB PAGES
 
-Sube estos archivos y carpeta a la raíz del repositorio:
+Sube TODO el contenido del ZIP a la raíz del repositorio.
 
-- index.html
-- .nojekyll
-- data/alumnos.json
+Debe quedar así:
 
-Luego activa GitHub Pages:
-Settings > Pages > Deploy from a branch > main / root
+/index.html
+/alumnos.json
+/data/alumnos.json
+/.nojekyll
 
-Nota:
-La consulta por ID usa fetch("data/alumnos.json").
-Debe publicarse en GitHub Pages o servidor web para funcionar correctamente.
-Si abres index.html directamente con doble clic en tu computadora, algunos navegadores pueden bloquear la carga del JSON.
+La página intentará cargar primero:
+data/alumnos.json
+
+Si esa ruta da 404, intentará:
+alumnos.json
+
+Para validar:
+1. Abre tu página principal.
+2. Luego prueba estas URLs:
+
+https://TU-USUARIO.github.io/TU-REPOSITORIO/data/alumnos.json
+https://TU-USUARIO.github.io/TU-REPOSITORIO/alumnos.json
+
+Al menos una debe abrir y mostrar texto JSON.
