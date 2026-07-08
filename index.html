@@ -350,20 +350,24 @@
       color: var(--text);
     }
     .course.student-aprobada {
-      background: #eef6f0;
-      border-color: #cfe0d2;
+      background: #e8f6ec;
+      border-color: #8fc7a0;
+      box-shadow: inset 0 0 0 1px rgba(31,111,58,.08);
     }
     .course.student-pendiente {
-      background: #f5f5f7;
-      border-color: #e1e1e6;
+      background: #fff8dc;
+      border-color: #e6c65c;
+      box-shadow: inset 0 0 0 1px rgba(148,93,8,.08);
     }
     .course.student-reprobada {
-      background: #fff0f0;
-      border-color: #e7c5c5;
+      background: #fdecec;
+      border-color: #df7a7a;
+      box-shadow: inset 0 0 0 1px rgba(180,35,24,.08);
     }
     .course.student-cursando {
-      background: #edf4ff;
-      border-color: #c8d9f2;
+      background: #f2f4f7;
+      border-color: #cfd5dd;
+      box-shadow: inset 0 0 0 1px rgba(17,17,17,.05);
     }
     .student-status-dot {
       display: inline-flex;
@@ -383,9 +387,9 @@
       border-radius: 99px;
       background: #a3a3a8;
     }
-    .student-status-dot.aprobada::before { background: var(--success); }
-    .student-status-dot.pendiente::before { background: #a3a3a8; }
-    .student-status-dot.reprobada::before { background: #b42318; }
+    .student-status-dot.aprobada::before { background: #2f9e44; }
+    .student-status-dot.pendiente::before { background: #e6c65c; }
+    .student-status-dot.reprobada::before { background: #d64545; }
     .student-status-dot.cursando::before { background: #1368d6; }
     .lookup-error {
       padding: 12px;
@@ -530,6 +534,12 @@
           <small class="lookup-help">
             La consulta lee la base data/alumnos.json, actualiza el mapa y muestra el resumen del avance académico. Por privacidad, no se muestran nombres.
           </small>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <span class="student-status-dot aprobada">Verde · aprobada</span>
+            <span class="student-status-dot pendiente">Amarillo · pendiente</span>
+            <span class="student-status-dot reprobada">Rojo · reprobada</span>
+            <span class="student-status-dot cursando">Gris · cursando</span>
+          </div>
         </div>
         <div id="studentResult" class="student-result empty">
           Consulta un ID para ver avance, créditos y materias por estatus.
@@ -765,7 +775,7 @@
         <div class="student-result-head">
           <div>
             <h3>ID consultado: ${data.id}</h3>
-            <p>Resumen de avance académico calculado con la base cargada.</p>
+            <p>Resumen de avance académico calculado con la base cargada. El mapa se marca en semáforo: verde aprobada, amarillo pendiente y rojo reprobada.</p>
           </div>
           <div class="student-status-dot aprobada">Aprobada</div>
           <div class="student-status-dot pendiente">Pendiente</div>
