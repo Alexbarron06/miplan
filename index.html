@@ -525,7 +525,7 @@
           <label for="studentIdInput">ID del alumno</label>
           <div class="lookup-row">
             <input id="studentIdInput" type="text" inputmode="numeric" placeholder="Ej. 22627" />
-            <button id="studentLookupBtn">Consultar</button>
+            <button id="studentLookupBtn" type="button">Consultar</button>
           </div>
           <small class="lookup-help">
             La consulta lee la base data/alumnos.json, actualiza el mapa y muestra el resumen del avance académico. Por privacidad, no se muestran nombres.
@@ -847,6 +847,7 @@
       console.error(lastError);
     }
 
+
     function lookupStudent() {
       const input = document.getElementById("studentIdInput");
       const result = document.getElementById("studentResult");
@@ -865,25 +866,10 @@
       }
 
       const data = STUDENT_DATA[id];
+
       if (!data) {
         selectedStudentData = null;
-    
-    const studentLookupBtn = document.getElementById("studentLookupBtn");
-    const studentIdInput = document.getElementById("studentIdInput");
-
-    if (studentLookupBtn) {
-      studentLookupBtn.addEventListener("click", lookupStudent);
-    }
-
-    if (studentIdInput) {
-      studentIdInput.addEventListener("keydown", event => {
-        if (event.key === "Enter") lookupStudent();
-      });
-    }
-
-    loadStudentDatabase();
-
-    renderMap();
+        renderMap();
         result.classList.remove("empty");
         result.innerHTML = `<div class="lookup-error">No se encontró información para el ID ${id}. Verifica el número e intenta nuevamente.</div>`;
         return;
@@ -1112,6 +1098,22 @@
         if (item && selected) drawConnectionsForSelection(item, selected);
       }
     });
+
+
+    const studentLookupBtn = document.getElementById("studentLookupBtn");
+    const studentIdInput = document.getElementById("studentIdInput");
+
+    if (studentLookupBtn) {
+      studentLookupBtn.addEventListener("click", lookupStudent);
+    }
+
+    if (studentIdInput) {
+      studentIdInput.addEventListener("keydown", event => {
+        if (event.key === "Enter") lookupStudent();
+      });
+    }
+
+    loadStudentDatabase();
 
     renderMap();
     if (selectedId) updateDetails(selectedId);

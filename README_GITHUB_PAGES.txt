@@ -1,4 +1,4 @@
-INSTRUCCIONES PARA GITHUB PAGES
+INSTRUCCIONES GITHUB PAGES
 
 Sube TODO el contenido del ZIP a la raíz del repositorio.
 
@@ -9,17 +9,11 @@ Debe quedar así:
 /data/alumnos.json
 /.nojekyll
 
-La página intentará cargar primero:
-data/alumnos.json
+Validación:
+1. Abre la página principal publicada.
+2. Revisa que aparezca el texto: "Base cargada desde..."
+3. Ingresa un ID, por ejemplo 22627, y presiona Consultar.
 
-Si esa ruta da 404, intentará:
-alumnos.json
-
-Para validar:
-1. Abre tu página principal.
-2. Luego prueba estas URLs:
-
-https://TU-USUARIO.github.io/TU-REPOSITORIO/data/alumnos.json
+También puedes revisar manualmente:
 https://TU-USUARIO.github.io/TU-REPOSITORIO/alumnos.json
-
-Al menos una debe abrir y mostrar texto JSON.
+https://TU-USUARIO.github.io/TU-REPOSITORIO/data/alumnos.json
