@@ -1,0 +1,1 @@
+INSTRUCCIONES GITHUB PAGES\n\n1. Sube index.html y .nojekyll a la raíz del repositorio.\n2. En GitHub: Settings > Pages > Deploy from a branch > main / root.\n3. La base de avance está embebida en el HTML solo por ID, sin nombre del alumno.\n
